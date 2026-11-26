@@ -3,5 +3,21 @@
 	"menu.astrion.subtitle": "สำรวจอวกาศ · โรลเพลย์",
 	"message.astrion.no_orbit": "§cไม่มีมิติอวกาศ — ต้องลง Ad Astra ก่อนถึงจะยิงจรวดขึ้นอวกาศได้",
 	"message.astrion.clearlag": "§b[Astrion]§r เคลียร์ของหล่น §e%s§r ชิ้นแล้ว",
-	"message.astrion.clearlag.warn": "§e[Astrion]§r จะเคลียร์ของหล่นในอีก §e%s§r วินาที..."
+	"message.astrion.clearlag.warn": "§e[Astrion]§r จะเคลียร์ของหล่นในอีก §e%s§r วินาที...",
+
+	"hud.astrion.dim": "มิติ",
+	"hud.astrion.dim.overworld": "โลก",
+	"hud.astrion.dim.nether": "เนเธอร์",
+	"hud.astrion.dim.end": "ดิเอนด์",
+	"hud.astrion.dim.moon": "ดวงจันทร์",
+	"hud.astrion.dim.mars": "ดาวอังคาร",
+	"hud.astrion.dim.venus": "ดาวศุกร์",
+	"hud.astrion.dim.mercury": "ดาวพุธ",
+	"hud.astrion.dim.glacio": "Glacio",
+	"hud.astrion.dim.earth_orbit": "วงโคจรโลก",
+	"hud.astrion.dim.moon_orbit": "วงโคจรดวงจันทร์",
+	"hud.astrion.dim.mars_orbit": "วงโคจรดาวอังคาร",
+	"hud.astrion.dim.venus_orbit": "วงโคจรดาวศุกร์",
+	"hud.astrion.dim.mercury_orbit": "วงโคจรดาวพุธ",
+	"hud.astrion.dim.glacio_orbit": "วงโคจร Glacio"
 }

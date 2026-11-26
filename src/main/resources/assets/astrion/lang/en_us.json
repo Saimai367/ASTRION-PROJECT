@@ -3,5 +3,21 @@
 	"menu.astrion.subtitle": "Space Exploration · Roleplay",
 	"message.astrion.no_orbit": "§cNo orbit dimension — install Ad Astra to launch into space.",
 	"message.astrion.clearlag": "§b[Astrion]§r Cleared §e%s§r dropped entities.",
-	"message.astrion.clearlag.warn": "§e[Astrion]§r Clearing dropped items in §e%s§r seconds..."
+	"message.astrion.clearlag.warn": "§e[Astrion]§r Clearing dropped items in §e%s§r seconds...",
+
+	"hud.astrion.dim": "Dimension",
+	"hud.astrion.dim.overworld": "Overworld",
+	"hud.astrion.dim.nether": "The Nether",
+	"hud.astrion.dim.end": "The End",
+	"hud.astrion.dim.moon": "The Moon",
+	"hud.astrion.dim.mars": "Mars",
+	"hud.astrion.dim.venus": "Venus",
+	"hud.astrion.dim.mercury": "Mercury",
+	"hud.astrion.dim.glacio": "Glacio",
+	"hud.astrion.dim.earth_orbit": "Earth Orbit",
+	"hud.astrion.dim.moon_orbit": "Moon Orbit",
+	"hud.astrion.dim.mars_orbit": "Mars Orbit",
+	"hud.astrion.dim.venus_orbit": "Venus Orbit",
+	"hud.astrion.dim.mercury_orbit": "Mercury Orbit",
+	"hud.astrion.dim.glacio_orbit": "Glacio Orbit"
 }

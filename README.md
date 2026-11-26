@@ -46,6 +46,14 @@ Astrion **ไม่สร้างมิติเอง** แต่ใช้ม�
 - พื้นหลัง: `assets/astrion/textures/gui/title_background.png` (512×288)
 - ถ้าอยากใช้เมนู vanilla เดิม ลบ/คอมเมนต์ `ClientEvents.onScreenOpening` ออก
 
+### HUD อวกาศ 🛰️
+แสดงข้อมูลบนจอมุมซ้ายบนด้วยฟอนต์ไทย — ชื่อมิติที่อยู่ (รองรับชื่อดาว/วงโคจรของ Ad Astra เช่น "วงโคจรโลก", "ดาวอังคาร") + พิกัด X/Y/Z
+
+- ซ่อนอัตโนมัติเมื่อเปิด F3 หรือซ่อน GUI
+- ปรับได้ใน `config/astrion-client.toml` (เปิด/ปิด HUD, แสดงพิกัดหรือไม่)
+- โค้ด: `client/AstrionHud`, `client/ClientModBusEvents`, `config/AstrionClientConfig`
+- self-contained: อ่านแค่ข้อมูลผู้เล่น vanilla + เทียบชื่อมิติด้วย string id (ไม่ผูกกับคลาส Ad Astra)
+
 ### ระบบลดแลค (Anti-Lag / Clearlag) 🧹
 ลดแลคฝั่งเซิร์ฟเวอร์ (TPS) โดยเคลียร์ของหล่น/orbs ที่กองสะสม — เหมาะกับเซิร์ฟ roleplay
 

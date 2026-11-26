@@ -1,5 +1,6 @@
 package com.astrion;
 
+import com.astrion.config.AstrionClientConfig;
 import com.astrion.config.AstrionConfig;
 import com.astrion.registry.ModItems;
 import net.neoforged.bus.api.IEventBus;
@@ -28,6 +29,8 @@ public class Astrion {
 
 		// Server-side anti-lag config (clearlag). Handlers live in ServerEvents.
 		modContainer.registerConfig(ModConfig.Type.COMMON, AstrionConfig.SPEC);
+		// Client-side HUD config. Only loaded on the client.
+		modContainer.registerConfig(ModConfig.Type.CLIENT, AstrionClientConfig.SPEC);
 
 		LOGGER.info("[Astrion] Ready for launch.");
 	}
