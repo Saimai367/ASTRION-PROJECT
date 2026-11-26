@@ -22,6 +22,13 @@ A **space roleplay mod** for Minecraft (Java Edition, **NeoForge**).
 ### ดินแดนอวกาศ (Space Dimension)
 มิติว่างเปล่า (void) ท้องฟ้าแบบ The End เห็นดาวเต็มฟ้า เวลาหยุดนิ่งตอนกลางคืน — เหมาะกับการสร้างสถานีอวกาศ/ฐานบนดาวสำหรับ roleplay
 
+### หน้าเข้าเกม (Title Screen) 🖥️
+เมนูหลักธีมอวกาศแบบกำหนดเอง — พื้นหลัง starfield + ดาวเคราะห์, โลโก้ **ASTRION** ฟอนต์ Kanit, คำโปรยไทยฟอนต์ Prompt พร้อมปุ่มเมนูครบ (Singleplayer / Multiplayer / Mods / Options / Language / Quit)
+
+- โค้ดฝั่ง client อยู่ใน `com.astrion.client/` — `ClientEvents` สลับหน้า vanilla เป็น `AstrionTitleScreen` ตอนเมนูจะเปิด
+- พื้นหลัง: `assets/astrion/textures/gui/title_background.png` (512×288)
+- ถ้าอยากใช้เมนู vanilla เดิม ลบ/คอมเมนต์ `ClientEvents.onScreenOpening` ออก
+
 ---
 
 ## โครงสร้างโปรเจกต์
