@@ -2,22 +2,21 @@ package com.astrion.item;
 
 import com.astrion.Astrion;
 import com.astrion.world.ModDimensions;
-import net.fabricmc.fabric.api.dimension.v1.FabricDimensions;
-import net.minecraft.block.Blocks;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.Heightmap;
-import net.minecraft.world.TeleportTarget;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * The Rocket. Right-click to launch:
@@ -35,69 +34,69 @@ public class RocketItem extends Item {
 	/** Launch cooldown in ticks (2 seconds). */
 	private static final int COOLDOWN_TICKS = 40;
 
-	public RocketItem(Settings settings) {
-		super(settings);
+	public RocketItem(Properties properties) {
+		super(properties);
 	}
 
 	@Override
-	public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
-		ItemStack stack = user.getStackInHand(hand);
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
 
 		// Only run the launch logic on the logical server with a real player.
-		if (world.isClient || !(user instanceof ServerPlayerEntity player)) {
-			return TypedActionResult.success(stack, world.isClient());
+		if (level.isClientSide || !(player instanceof ServerPlayer serverPlayer)) {
+			return InteractionResultHolder.success(stack);
 		}
 
-		ServerWorld currentWorld = (ServerWorld) world;
-		boolean inSpace = currentWorld.getRegistryKey() == ModDimensions.SPACE_LEVEL_KEY;
+		ServerLevel current = (ServerLevel) level;
+		boolean inSpace = current.dimension() == ModDimensions.SPACE_LEVEL_KEY;
 
-		ServerWorld destination = inSpace
-				? currentWorld.getServer().getOverworld()
-				: currentWorld.getServer().getWorld(ModDimensions.SPACE_LEVEL_KEY);
+		ServerLevel destination = inSpace
+				? current.getServer().overworld()
+				: current.getServer().getLevel(ModDimensions.SPACE_LEVEL_KEY);
 
 		if (destination == null) {
 			Astrion.LOGGER.warn("[Astrion] Space dimension is missing — cannot launch rocket.");
-			return TypedActionResult.fail(stack);
+			return InteractionResultHolder.fail(stack);
 		}
 
-		TeleportTarget target = inSpace
-				? buildOverworldTarget(destination, player)
-				: buildSpaceTarget(destination, player);
+		DimensionTransition transition = inSpace
+				? buildOverworldTarget(destination, serverPlayer)
+				: buildSpaceTarget(destination, serverPlayer);
 
 		// Launch sound at the departure point.
-		currentWorld.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_FIREWORK_ROCKET_LAUNCH,
-				SoundCategory.PLAYERS, 1.0F, 0.6F);
+		current.playSound(null, serverPlayer.blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH,
+				SoundSource.PLAYERS, 1.0F, 0.6F);
 
-		FabricDimensions.teleport(player, destination, target);
-
-		player.getItemCooldownManager().set(this, COOLDOWN_TICKS);
-		return TypedActionResult.success(stack, false);
+		serverPlayer.changeDimension(transition);
+		serverPlayer.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
+		return InteractionResultHolder.success(stack);
 	}
 
-	private TeleportTarget buildSpaceTarget(ServerWorld space, ServerPlayerEntity player) {
-		int x = (int) Math.floor(player.getX());
-		int z = (int) Math.floor(player.getZ());
+	private DimensionTransition buildSpaceTarget(ServerLevel space, ServerPlayer player) {
+		int x = player.getBlockX();
+		int z = player.getBlockZ();
 
 		// Build a small glass platform so the player doesn't fall into the void.
 		int platformY = SPACE_ARRIVAL_Y - 1;
 		for (int dx = -PLATFORM_RADIUS; dx <= PLATFORM_RADIUS; dx++) {
 			for (int dz = -PLATFORM_RADIUS; dz <= PLATFORM_RADIUS; dz++) {
-				space.setBlockState(new BlockPos(x + dx, platformY, z + dz), Blocks.GLASS.getDefaultState());
+				space.setBlockAndUpdate(new BlockPos(x + dx, platformY, z + dz),
+						Blocks.GLASS.defaultBlockState());
 			}
 		}
 
-		Vec3d pos = new Vec3d(x + 0.5, SPACE_ARRIVAL_Y, z + 0.5);
-		return new TeleportTarget(space, pos, Vec3d.ZERO, player.getYaw(), player.getPitch(),
-				TeleportTarget.NO_OP);
+		Vec3 pos = new Vec3(x + 0.5, SPACE_ARRIVAL_Y, z + 0.5);
+		return new DimensionTransition(space, pos, Vec3.ZERO, player.getYRot(), player.getXRot(),
+				DimensionTransition.DO_NOTHING);
 	}
 
-	private TeleportTarget buildOverworldTarget(ServerWorld overworld, ServerPlayerEntity player) {
-		int x = (int) Math.floor(player.getX());
-		int z = (int) Math.floor(player.getZ());
-		int surfaceY = overworld.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
+	private DimensionTransition buildOverworldTarget(ServerLevel overworld, ServerPlayer player) {
+		int x = player.getBlockX();
+		int z = player.getBlockZ();
+		int surfaceY = overworld.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
 
-		Vec3d pos = new Vec3d(x + 0.5, surfaceY, z + 0.5);
-		return new TeleportTarget(overworld, pos, Vec3d.ZERO, player.getYaw(), player.getPitch(),
-				TeleportTarget.NO_OP);
+		Vec3 pos = new Vec3(x + 0.5, surfaceY, z + 0.5);
+		return new DimensionTransition(overworld, pos, Vec3.ZERO, player.getYRot(), player.getXRot(),
+				DimensionTransition.DO_NOTHING);
 	}
 }

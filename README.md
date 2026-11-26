@@ -1,11 +1,11 @@
 # Astrion 🚀
 
-A **space roleplay mod** for Minecraft (Java Edition, Fabric).
+A **space roleplay mod** for Minecraft (Java Edition, **NeoForge**).
 
 > เวอร์ชันแรกเริ่มจาก *ระบบจรวด + ดินแดนอวกาศ* — ยิงจรวดแล้วเทเลพอร์ตขึ้นไปอวกาศ แล้วกลับลงมาได้
 
 - **Minecraft:** 1.21.1
-- **Mod loader:** Fabric (Loader 0.16.9+, Fabric API)
+- **Mod loader:** NeoForge (21.1.x)
 - **Java:** 21
 
 ---
@@ -28,31 +28,32 @@ A **space roleplay mod** for Minecraft (Java Edition, Fabric).
 
 ```
 src/main/java/com/astrion/
-├── Astrion.java              # entrypoint หลัก (ModInitializer)
+├── Astrion.java              # entrypoint หลัก (@Mod)
 ├── item/RocketItem.java      # ลอจิกจรวด (เทเลพอร์ต + สร้างแท่น)
-├── registry/ModItems.java    # ลงทะเบียนไอเทม
+├── registry/ModItems.java    # ลงทะเบียนไอเทม (DeferredRegister)
 └── world/ModDimensions.java  # key ของมิติอวกาศ
 
 src/main/resources/
-├── fabric.mod.json
-├── assets/astrion/           # โมเดล, เทกซ์เจอร์, ภาษา (en_us, th_th)
+├── META-INF/neoforge.mods.toml     # metadata ของมอด
+├── assets/astrion/                 # โมเดล, เทกซ์เจอร์, ภาษา (en_us, th_th)
 └── data/astrion/
     ├── dimension/space.json        # นิยามมิติอวกาศ (flat void)
     └── dimension_type/space.json   # คุณสมบัติมิติ (ท้องฟ้า/เวลา/แสง)
-
-src/client/java/com/astrion/
-└── AstrionClient.java        # entrypoint ฝั่ง client (เผื่ออนาคต)
 ```
 
 ---
 
 ## build / รันทดสอบ
 
+> ⚠️ ก่อน build ครั้งแรก เช็กเวอร์ชันล่าสุดของ NeoForge (21.1.x) ที่
+> https://projects.neoforged.net/neoforged/neoforge แล้วแก้ `neo_version` ใน `gradle.properties`
+> และยืนยันเวอร์ชันปลั๊กอิน `net.neoforged.moddev` ใน `build.gradle`
+
 ```bash
 # build เป็นไฟล์ .jar (อยู่ใน build/libs/)
 ./gradlew build
 
-# รัน client เพื่อทดสอบในเกม
+# รัน client เพื่อทดสอบในเกม (NeoForge โหลดให้อัตโนมัติ)
 ./gradlew runClient
 
 # รัน server
@@ -60,7 +61,7 @@ src/client/java/com/astrion/
 ```
 
 ไฟล์ mod ที่ build เสร็จจะอยู่ที่ `build/libs/astrion-0.1.0.jar`
-นำไปวางในโฟลเดอร์ `mods/` ของ Minecraft (ต้องมี Fabric Loader + Fabric API)
+นำไปวางในโฟลเดอร์ `mods/` ของ Minecraft ที่ติดตั้ง **NeoForge 21.1.x** ไว้
 
 ---
 
