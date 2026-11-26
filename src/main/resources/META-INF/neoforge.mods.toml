@@ -25,3 +25,11 @@ type = "required"
 versionRange = "[1.21.1,1.22)"
 ordering = "NONE"
 side = "BOTH"
+
+# Astrion is an addon built on top of Ad Astra (space travel, planets, oxygen).
+[[dependencies.astrion]]
+modId = "adastra"
+type = "required"
+versionRange = "[1.16.0,)"
+ordering = "AFTER"
+side = "BOTH"

@@ -7,6 +7,23 @@ A **space roleplay mod** for Minecraft (Java Edition, **NeoForge**).
 - **Minecraft:** 1.21.1
 - **Mod loader:** NeoForge (21.1.x)
 - **Java:** 21
+- **สร้างบน:** [Ad Astra](https://modrinth.com/mod/ad-astra) — Astrion เป็น addon เลเยอร์ roleplay/ธีมไทยทับบนมัน
+
+---
+
+## ต้องมี (Dependencies)
+
+Astrion ใช้ระบบอวกาศของ **Ad Astra** (จรวด, ดาว, ออกซิเจน) จึงต้องลงมอดพวกนี้ด้วย:
+
+| มอด | หน้าที่ |
+|-----|---------|
+| **Ad Astra** (`adastra`) 1.21.1-1.16.26+ | จรวด, ดาว 5 ดวง, ออกซิเจน, ชุดอวกาศ |
+| **Resourceful Lib** | ไลบรารีของ Ad Astra |
+| **Resourceful Config** | ไลบรารีของ Ad Astra |
+| **Botarium** (NeoForge บางรุ่นใช้ **Common Storage Lib**) | ไลบรารีของ Ad Astra |
+
+> เวลาเล่นจริงผ่าน launcher (CurseForge/Modrinth/Prism) ตัว launcher จะโหลด dependency ให้อัตโนมัติ
+> เวลา dev (`runClient`) ต้องเพิ่มเวอร์ชันของไลบรารีใน `build.gradle` ให้ครบ (ดูคอมเมนต์ในไฟล์)
 
 ---
 

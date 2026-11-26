@@ -19,6 +19,39 @@ java {
 
 repositories {
 	mavenCentral()
+	// Ad Astra and most of its libraries are published on Modrinth.
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter {
+			includeGroup 'maven.modrinth'
+		}
+	}
+	// Resourceful Lib / Resourceful Config (Ad Astra libraries).
+	maven {
+		name = 'TeamResourceful'
+		url = 'https://maven.resourcefulbees.com/repository/maven-public/'
+	}
+}
+
+dependencies {
+	// --- Ad Astra (space travel, planets, oxygen, rockets) ---
+	// Compiled against and loaded at dev runtime. Astrion is an addon on top.
+	implementation "maven.modrinth:ad-astra:${project.adastra_version}"
+
+	// Ad Astra's required libraries. Modrinth maven has no transitive metadata,
+	// so they must be declared explicitly. Pin exact versions from each mod's
+	// Modrinth "Versions" page (NeoForge / 1.21.1) before building:
+	//   https://modrinth.com/mod/resourceful-lib
+	//   https://modrinth.com/mod/resourcefulconfig
+	//   https://modrinth.com/mod/botarium
+	// implementation "maven.modrinth:resourceful-lib:<version>"
+	// implementation "maven.modrinth:resourcefulconfig:<version>"
+	// implementation "maven.modrinth:botarium:<version>"
 }
 
 neoForge {
