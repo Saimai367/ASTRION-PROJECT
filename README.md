@@ -94,13 +94,11 @@ assets/minecraft/font/default.json       → override ฟอนต์หลั�
 
 ## มอดอ้างอิง (แนวทาง/แรงบันดาลใจ)
 
-ธีม/ฟีเจอร์ที่อยากได้ ดูแนวจากมอดเหล่านี้:
+ธีม/ฟีเจอร์ที่อยากได้ ดูแนวจากมอดเหล่านี้ (ดูการแมปเข้าแต่ละเฟสได้ใน [`ROADMAP.md`](ROADMAP.md)):
 
-1. [Perihelie – Seamless Space Exploration](https://www.curseforge.com/minecraft/mc-mods/perihelie-seamless-space-exploration) — เดินทางอวกาศไร้รอยต่อ
-2. [HBM Continuum – Space Flight](https://www.curseforge.com/minecraft/mc-mods/hbm-continuum-space-flight) — ระบบจรวด/การบินอวกาศเชิงลึก
-3. [Deep Space (Unofficial Port)](https://www.curseforge.com/minecraft/mc-mods/deep-space-unofficial-port) — ดาว/อวกาศลึก
-4. [Create: Aeronautics – Space Explorations](https://www.curseforge.com/minecraft/modpacks/create-aeronautics-space-explorations) — ยานจาก Create
-5. [Create: Creating Space](https://www.curseforge.com/minecraft/mc-mods/create-creating-space) — อวกาศสาย Create
+1. [Space Studios (modpack)](https://www.curseforge.com/minecraft/modpacks/space-studios) — สโคปรวม survival+roleplay อวกาศ
+2. [Create: Creating Space](https://www.curseforge.com/minecraft/mc-mods/create-creating-space) — สร้างยาน/จรวดสาย Create
+3. [Deep Space (Unofficial Port)](https://www.curseforge.com/minecraft/mc-mods/deep-space-unofficial-port) — ดาว/มิติอวกาศลึก
 
 ---
 
