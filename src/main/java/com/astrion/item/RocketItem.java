@@ -19,12 +19,15 @@ import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Rocket. Right-click to launch:
+ * The Rocket — a quick shortcut into space. Right-click to launch:
  * <ul>
- *   <li>From anywhere else → up into the {@code astrion:space} dimension,
- *       landing on a freshly-built glass launch platform.</li>
- *   <li>From space → back down to the Overworld surface.</li>
+ *   <li>From anywhere else → up into Ad Astra's {@code ad_astra:earth_orbit}
+ *       dimension, landing on a freshly-built glass platform.</li>
+ *   <li>From orbit → back down to the Overworld surface.</li>
  * </ul>
+ *
+ * <p>Note: Ad Astra has its own rockets and launch flow; this item is just a
+ * lightweight teleport for roleplay/testing.</p>
  */
 public class RocketItem extends Item {
 	/** Height the player is placed at when arriving in space. */
@@ -48,14 +51,14 @@ public class RocketItem extends Item {
 		}
 
 		ServerLevel current = (ServerLevel) level;
-		boolean inSpace = current.dimension() == ModDimensions.SPACE_LEVEL_KEY;
+		boolean inSpace = current.dimension() == ModDimensions.ORBIT_LEVEL_KEY;
 
 		ServerLevel destination = inSpace
 				? current.getServer().overworld()
-				: current.getServer().getLevel(ModDimensions.SPACE_LEVEL_KEY);
+				: current.getServer().getLevel(ModDimensions.ORBIT_LEVEL_KEY);
 
 		if (destination == null) {
-			Astrion.LOGGER.warn("[Astrion] Space dimension is missing — cannot launch rocket.");
+			Astrion.LOGGER.warn("[Astrion] Ad Astra orbit dimension is missing — cannot launch rocket.");
 			return InteractionResultHolder.fail(stack);
 		}
 

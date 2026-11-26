@@ -29,15 +29,15 @@ Astrion ใช้ระบบอวกาศของ **Ad Astra** (จรวด
 
 ## ระบบที่มีตอนนี้ (v0.1.0)
 
-### จรวด (Rocket)
-ไอเทมชื่อ `astrion:rocket` อยู่ในแท็บ Creative "Tools & Utilities"
+### มิติอวกาศ — ใช้ของ Ad Astra 🪐
+Astrion **ไม่สร้างมิติเอง** แต่ใช้มิติ orbit ของ Ad Astra (มิติว่างเปล่ากลางอวกาศสำหรับสร้างสถานีอวกาศ) เช่น `ad_astra:earth_orbit`, `ad_astra:moon_orbit` ฯลฯ รวมถึงดาวต่าง ๆ (Moon/Mars/Venus/Mercury/Glacio)
 
-- **คลิกขวาบนพื้นโลก** → ยิงขึ้น **ดินแดนอวกาศ** (`astrion:space`) พร้อมสร้างแท่นกระจกรองรับไม่ให้ตกลงเหว
+### จรวด (Rocket) — ทางลัดเสริม
+ไอเทมชื่อ `astrion:rocket` อยู่ในแท็บ Creative "Tools & Utilities" (ทางลัดเทเลพอร์ตสำหรับ roleplay/เทส — ส่วนจรวดจริงใช้ของ Ad Astra)
+
+- **คลิกขวาบนพื้นโลก** → ยิงขึ้น **orbit ของ Ad Astra** (`ad_astra:earth_orbit`) พร้อมสร้างแท่นกระจกรองรับไม่ให้ตกลงเหว
 - **คลิกขวาในอวกาศ** → กลับลงมาที่ผิวโลก (Overworld) ตรงพิกัดเดิม
 - มีเสียงจุดจรวด + คูลดาวน์ 2 วินาที
-
-### ดินแดนอวกาศ (Space Dimension)
-มิติว่างเปล่า (void) ท้องฟ้าแบบ The End เห็นดาวเต็มฟ้า เวลาหยุดนิ่งตอนกลางคืน — เหมาะกับการสร้างสถานีอวกาศ/ฐานบนดาวสำหรับ roleplay
 
 ### หน้าเข้าเกม (Title Screen) 🖥️
 เมนูหลักธีมอวกาศแบบกำหนดเอง — พื้นหลัง starfield + ดาวเคราะห์, โลโก้ **ASTRION** ฟอนต์ Kanit, คำโปรยไทยฟอนต์ Prompt พร้อมปุ่มเมนูครบ (Singleplayer / Multiplayer / Mods / Options / Language / Quit)
@@ -55,14 +55,12 @@ src/main/java/com/astrion/
 ├── Astrion.java              # entrypoint หลัก (@Mod)
 ├── item/RocketItem.java      # ลอจิกจรวด (เทเลพอร์ต + สร้างแท่น)
 ├── registry/ModItems.java    # ลงทะเบียนไอเทม (DeferredRegister)
-└── world/ModDimensions.java  # key ของมิติอวกาศ
+├── world/ModDimensions.java  # key ของมิติ Ad Astra ที่เราอ้างถึง (ad_astra:earth_orbit)
+└── client/                   # AstrionTitleScreen, ClientEvents (หน้าเข้าเกม)
 
 src/main/resources/
-├── META-INF/neoforge.mods.toml     # metadata ของมอด
-├── assets/astrion/                 # โมเดล, เทกซ์เจอร์, ภาษา (en_us, th_th)
-└── data/astrion/
-    ├── dimension/space.json        # นิยามมิติอวกาศ (flat void)
-    └── dimension_type/space.json   # คุณสมบัติมิติ (ท้องฟ้า/เวลา/แสง)
+├── META-INF/neoforge.mods.toml     # metadata + dependency บน Ad Astra
+└── assets/astrion/                 # ฟอนต์, เทกซ์เจอร์, โมเดล, ภาษา (en_us, th_th)
 ```
 
 ---
