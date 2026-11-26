@@ -19,40 +19,15 @@ java {
 
 repositories {
 	mavenCentral()
-	// Ad Astra and most of its libraries are published on Modrinth.
-	exclusiveContent {
-		forRepository {
-			maven {
-				name = 'Modrinth'
-				url = 'https://api.modrinth.com/maven'
-			}
-		}
-		filter {
-			includeGroup 'maven.modrinth'
-		}
-	}
-	// Resourceful Lib / Resourceful Config (Ad Astra libraries).
-	maven {
-		name = 'TeamResourceful'
-		url = 'https://maven.resourcefulbees.com/repository/maven-public/'
-	}
 }
 
-dependencies {
-	// --- Ad Astra (space travel, planets, oxygen, rockets) ---
-	// Compiled against and loaded at dev runtime. Astrion is an addon on top.
-	implementation "maven.modrinth:ad-astra:${project.adastra_version}"
-
-	// Ad Astra's required libraries. Modrinth maven has no transitive metadata,
-	// so they must be declared explicitly. Pin exact versions from each mod's
-	// Modrinth "Versions" page (NeoForge / 1.21.1) before building:
-	//   https://modrinth.com/mod/resourceful-lib
-	//   https://modrinth.com/mod/resourcefulconfig
-	//   https://modrinth.com/mod/botarium
-	// implementation "maven.modrinth:resourceful-lib:<version>"
-	// implementation "maven.modrinth:resourcefulconfig:<version>"
-	// implementation "maven.modrinth:botarium:<version>"
-}
+// NOTE: Astrion does not compile against Ad Astra — it only references Ad Astra's
+// orbit dimension by its string id (ad_astra:earth_orbit). So the build depends on
+// NeoForge alone and stays self-contained and reliable. Ad Astra is an *optional*
+// runtime dependency (declared in neoforge.mods.toml); install it alongside Astrion
+// in the mods folder / modpack to use the space dimensions. To develop against Ad
+// Astra's API later, add its Modrinth maven + jar here and switch the mods.toml
+// dependency back to required.
 
 neoForge {
 	version = project.neo_version

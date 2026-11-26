@@ -3,6 +3,7 @@ package com.astrion.item;
 import com.astrion.Astrion;
 import com.astrion.world.ModDimensions;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -58,7 +59,9 @@ public class RocketItem extends Item {
 				: current.getServer().getLevel(ModDimensions.ORBIT_LEVEL_KEY);
 
 		if (destination == null) {
-			Astrion.LOGGER.warn("[Astrion] Ad Astra orbit dimension is missing — cannot launch rocket.");
+			Astrion.LOGGER.warn("[Astrion] Ad Astra orbit dimension ({}) is missing — is Ad Astra installed?",
+					ModDimensions.ORBIT_LEVEL_KEY.location());
+			player.displayClientMessage(Component.translatable("message.astrion.no_orbit"), true);
 			return InteractionResultHolder.fail(stack);
 		}
 

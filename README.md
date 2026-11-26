@@ -13,17 +13,17 @@ A **space roleplay mod** for Minecraft (Java Edition, **NeoForge**).
 
 ## ต้องมี (Dependencies)
 
-Astrion ใช้ระบบอวกาศของ **Ad Astra** (จรวด, ดาว, ออกซิเจน) จึงต้องลงมอดพวกนี้ด้วย:
+Astrion **ทำงานได้เองโดยไม่ต้องมี dependency** (ฟอนต์ไทย, หน้าเข้าเกม, ระบบลดแลค ใช้ได้เลย)
+แต่ถ้าอยากใช้ **มิติอวกาศ/จรวดจริง** ให้ลง **Ad Astra** เพิ่ม (เป็น optional dependency):
 
-| มอด | หน้าที่ |
-|-----|---------|
-| **Ad Astra** (`adastra`) 1.21.1-1.16.26+ | จรวด, ดาว 5 ดวง, ออกซิเจน, ชุดอวกาศ |
-| **Resourceful Lib** | ไลบรารีของ Ad Astra |
-| **Resourceful Config** | ไลบรารีของ Ad Astra |
-| **Botarium** (NeoForge บางรุ่นใช้ **Common Storage Lib**) | ไลบรารีของ Ad Astra |
+| มอด | หน้าที่ | จำเป็นไหม |
+|-----|---------|-----------|
+| **Ad Astra** (`adastra`) 1.21.1-1.16.26+ | จรวด, ดาว 5 ดวง, ออกซิเจน, ชุดอวกาศ, มิติ orbit | optional (ต้องมีถ้าจะใช้จรวด/อวกาศ) |
+| **Resourceful Lib / Config**, **Botarium** (หรือ **Common Storage Lib**) | ไลบรารีของ Ad Astra | ตามที่ Ad Astra ต้องการ |
 
-> เวลาเล่นจริงผ่าน launcher (CurseForge/Modrinth/Prism) ตัว launcher จะโหลด dependency ให้อัตโนมัติ
-> เวลา dev (`runClient`) ต้องเพิ่มเวอร์ชันของไลบรารีใน `build.gradle` ให้ครบ (ดูคอมเมนต์ในไฟล์)
+> - เล่นจริงผ่าน launcher (CurseForge/Modrinth/Prism) → ลง Ad Astra แล้ว launcher โหลดไลบรารีให้อัตโนมัติ
+> - ถ้าไม่ลง Ad Astra → Astrion ยังโหลดได้ปกติ แค่จรวดจะเตือนว่า "ไม่มีมิติอวกาศ" แทนที่จะ crash
+> - Astrion **คอมไพล์ด้วย NeoForge อย่างเดียว** (ไม่ผูก compile กับ Ad Astra) build จึงเสถียร
 
 ---
 

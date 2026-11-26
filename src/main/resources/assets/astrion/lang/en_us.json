@@ -1,6 +1,7 @@
 {
 	"item.astrion.rocket": "Rocket",
 	"menu.astrion.subtitle": "Space Exploration · Roleplay",
+	"message.astrion.no_orbit": "§cNo orbit dimension — install Ad Astra to launch into space.",
 	"message.astrion.clearlag": "§b[Astrion]§r Cleared §e%s§r dropped entities.",
 	"message.astrion.clearlag.warn": "§e[Astrion]§r Clearing dropped items in §e%s§r seconds..."
 }

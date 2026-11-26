@@ -79,7 +79,10 @@ public class AstrionTitleScreen extends Screen {
 
 	@Override
 	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-		// Stretch the 512x288 starfield over the whole screen.
+		// Dark space backdrop first, so there's always a solid background even if the
+		// texture is missing or fails to load.
+		graphics.fillGradient(0, 0, this.width, this.height, 0xFF0B1026, 0xFF05060F);
+		// Then stretch the 512x288 starfield over the whole screen.
 		graphics.blit(BACKGROUND, 0, 0, this.width, this.height,
 				0.0F, 0.0F, BG_W, BG_H, BG_W, BG_H);
 	}

@@ -1,6 +1,7 @@
 {
 	"item.astrion.rocket": "จรวด",
 	"menu.astrion.subtitle": "สำรวจอวกาศ · โรลเพลย์",
+	"message.astrion.no_orbit": "§cไม่มีมิติอวกาศ — ต้องลง Ad Astra ก่อนถึงจะยิงจรวดขึ้นอวกาศได้",
 	"message.astrion.clearlag": "§b[Astrion]§r เคลียร์ของหล่น §e%s§r ชิ้นแล้ว",
 	"message.astrion.clearlag.warn": "§e[Astrion]§r จะเคลียร์ของหล่นในอีก §e%s§r วินาที..."
 }
