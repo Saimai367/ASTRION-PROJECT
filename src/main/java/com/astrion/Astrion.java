@@ -1,8 +1,11 @@
 package com.astrion;
 
+import com.astrion.config.AstrionConfig;
 import com.astrion.registry.ModItems;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,10 +21,13 @@ public class Astrion {
 	public static final String MOD_ID = "astrion";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public Astrion(IEventBus modEventBus) {
+	public Astrion(IEventBus modEventBus, ModContainer modContainer) {
 		LOGGER.info("[Astrion] Booting space roleplay systems...");
 
 		ModItems.register(modEventBus);
+
+		// Server-side anti-lag config (clearlag). Handlers live in ServerEvents.
+		modContainer.registerConfig(ModConfig.Type.COMMON, AstrionConfig.SPEC);
 
 		LOGGER.info("[Astrion] Ready for launch.");
 	}

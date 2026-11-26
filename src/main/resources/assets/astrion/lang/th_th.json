@@ -1,4 +1,6 @@
 {
 	"item.astrion.rocket": "จรวด",
-	"menu.astrion.subtitle": "สำรวจอวกาศ · โรลเพลย์"
+	"menu.astrion.subtitle": "สำรวจอวกาศ · โรลเพลย์",
+	"message.astrion.clearlag": "§b[Astrion]§r เคลียร์ของหล่น §e%s§r ชิ้นแล้ว",
+	"message.astrion.clearlag.warn": "§e[Astrion]§r จะเคลียร์ของหล่นในอีก §e%s§r วินาที..."
 }

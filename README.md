@@ -46,6 +46,16 @@ Astrion **ไม่สร้างมิติเอง** แต่ใช้ม�
 - พื้นหลัง: `assets/astrion/textures/gui/title_background.png` (512×288)
 - ถ้าอยากใช้เมนู vanilla เดิม ลบ/คอมเมนต์ `ClientEvents.onScreenOpening` ออก
 
+### ระบบลดแลค (Anti-Lag / Clearlag) 🧹
+ลดแลคฝั่งเซิร์ฟเวอร์ (TPS) โดยเคลียร์ของหล่น/orbs ที่กองสะสม — เหมาะกับเซิร์ฟ roleplay
+
+- **คำสั่ง** `/astrion clearlag` (ต้อง op / permission level 2) เคลียร์ทันที + บอกจำนวนที่เคลียร์
+- **auto-clear** ตามเวลา (ดีฟอลต์ทุก 10 นาที) พร้อมเตือนล่วงหน้า 10 วินาที
+- ปรับได้ใน `config/astrion-common.toml`: เปิด/ปิด auto, ช่วงเวลา, เวลาเตือน, เคลียร์เฉพาะไอเทม/รวม XP orbs
+- โค้ด: `config/AstrionConfig`, `command/ClearLagCommand`, `event/ServerEvents`
+
+> หมายเหตุ: ระบบนี้ช่วย **แลคเซิร์ฟเวอร์ (TPS)** จากเอนทิตีกองเยอะ ส่วนแลค **FPS ฝั่งเครื่องเล่น** แนะนำใช้ Sodium/Embeddium ควบคู่
+
 ---
 
 ## โครงสร้างโปรเจกต์
