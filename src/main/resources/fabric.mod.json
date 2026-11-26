@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "astrion",
+	"version": "${version}",
+	"name": "Astrion",
+	"description": "A space roleplay mod — rockets, planets, and the void above.",
+	"authors": [
+		"Astrion Project"
+	],
+	"contact": {},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.astrion.Astrion"
+		],
+		"client": [
+			"com.astrion.AstrionClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.9",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
