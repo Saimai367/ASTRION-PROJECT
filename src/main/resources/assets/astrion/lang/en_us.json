@@ -6,6 +6,7 @@
 	"message.astrion.clearlag.warn": "§e[Astrion]§r Clearing dropped items in §e%s§r seconds...",
 
 	"hud.astrion.dim": "Dimension",
+	"hud.astrion.dim.spawn": "Spawn Station",
 	"hud.astrion.dim.overworld": "Overworld",
 	"hud.astrion.dim.nether": "The Nether",
 	"hud.astrion.dim.end": "The End",

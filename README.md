@@ -29,8 +29,15 @@ Astrion **ทำงานได้เองโดยไม่ต้องมี 
 
 ## ระบบที่มีตอนนี้ (v0.1.0)
 
-### มิติอวกาศ — ใช้ของ Ad Astra 🪐
-Astrion **ไม่สร้างมิติเอง** แต่ใช้มิติ orbit ของ Ad Astra (มิติว่างเปล่ากลางอวกาศสำหรับสร้างสถานีอวกาศ) เช่น `ad_astra:earth_orbit`, `ad_astra:moon_orbit` ฯลฯ รวมถึงดาวต่าง ๆ (Moon/Mars/Venus/Mercury/Glacio)
+### สถานีหลัก (Spawn Station) 🏠
+มิติของเราเอง `astrion:spawn` — พื้นสถานีลอยกลางอวกาศ (ท้องฟ้าดาวแบบ End) ที่ผู้เล่น **เกิดตอนเข้าครั้งแรก** และเป็น **จุดเกิดถาวร** (ตายแล้วกลับมาที่นี่ ไม่ใช่ Overworld)
+
+- ปรับใน `config/astrion-common.toml` หมวด `[spawn]` → `spawnInStation` (เปิด/ปิด)
+- โค้ด: `event/SpawnEvents` (teleport ตอน login ครั้งแรก + `setRespawnPosition`)
+- ข้อมูลมิติ: `data/astrion/dimension/spawn.json` + `dimension_type/spawn.json`
+
+### มิติอวกาศ (ดาว/orbit) — ใช้ของ Ad Astra 🪐
+สำหรับดาวและวงโคจร Astrion ใช้มิติของ Ad Astra เช่น `ad_astra:earth_orbit`, `ad_astra:moon_orbit` ฯลฯ รวมถึงดาวต่าง ๆ (Moon/Mars/Venus/Mercury/Glacio)
 
 ### จรวด (Rocket) — ทางลัดเสริม
 ไอเทมชื่อ `astrion:rocket` อยู่ในแท็บ Creative "Tools & Utilities" (ทางลัดเทเลพอร์ตสำหรับ roleplay/เทส — ส่วนจรวดจริงใช้ของ Ad Astra)

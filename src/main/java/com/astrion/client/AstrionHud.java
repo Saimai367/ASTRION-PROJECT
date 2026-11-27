@@ -36,6 +36,7 @@ public final class AstrionHud implements LayeredDraw.Layer {
 
 	/** Friendly dimension name translation keys, by dimension id. */
 	private static final Map<String, String> DIM_KEYS = Map.ofEntries(
+			Map.entry("astrion:spawn", "hud.astrion.dim.spawn"),
 			Map.entry("minecraft:overworld", "hud.astrion.dim.overworld"),
 			Map.entry("minecraft:the_nether", "hud.astrion.dim.nether"),
 			Map.entry("minecraft:the_end", "hud.astrion.dim.end"),

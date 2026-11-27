@@ -1,5 +1,6 @@
 package com.astrion.world;
 
+import com.astrion.Astrion;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -21,4 +22,9 @@ public final class ModDimensions {
 	public static final ResourceKey<Level> ORBIT_LEVEL_KEY = ResourceKey.create(
 			Registries.DIMENSION,
 			ResourceLocation.fromNamespaceAndPath("ad_astra", "earth_orbit"));
+
+	/** Astrion's own "Spawn Station" — the main world players start in. */
+	public static final ResourceKey<Level> SPAWN_LEVEL_KEY = ResourceKey.create(
+			Registries.DIMENSION,
+			ResourceLocation.fromNamespaceAndPath(Astrion.MOD_ID, "spawn"));
 }

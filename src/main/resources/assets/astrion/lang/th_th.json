@@ -6,6 +6,7 @@
 	"message.astrion.clearlag.warn": "§e[Astrion]§r จะเคลียร์ของหล่นในอีก §e%s§r วินาที...",
 
 	"hud.astrion.dim": "มิติ",
+	"hud.astrion.dim.spawn": "สถานีหลัก",
 	"hud.astrion.dim.overworld": "โลก",
 	"hud.astrion.dim.nether": "เนเธอร์",
 	"hud.astrion.dim.end": "ดิเอนด์",

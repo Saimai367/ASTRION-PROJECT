@@ -18,8 +18,19 @@ public final class AstrionConfig {
 	public static final ModConfigSpec.BooleanValue CLEAR_ITEMS_ONLY;
 	public static final ModConfigSpec.BooleanValue CLEAR_XP_ORBS;
 
+	public static final ModConfigSpec.BooleanValue SPAWN_IN_STATION;
+
 	static {
 		ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+
+		builder.comment("Where players begin the game.").push("spawn");
+
+		SPAWN_IN_STATION = builder
+				.comment("New players start in Astrion's Spawn Station dimension (astrion:spawn)",
+						"instead of the Overworld, and respawn there. Set false to keep vanilla spawn.")
+				.define("spawnInStation", true);
+
+		builder.pop();
 
 		builder.comment("Anti-lag: periodically remove dropped items/orbs that build up on the ground.")
 				.push("clearlag");
