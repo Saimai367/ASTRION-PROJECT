@@ -54,6 +54,14 @@ Astrion **ไม่สร้างมิติเอง** แต่ใช้ม�
 - โค้ด: `client/AstrionHud`, `client/ClientModBusEvents`, `config/AstrionClientConfig`
 - self-contained: อ่านแค่ข้อมูลผู้เล่น vanilla + เทียบชื่อมิติด้วย string id (ไม่ผูกกับคลาส Ad Astra)
 
+### ลิมิตการเรนเดอร์ผู้เล่น (Crowd Optimization) 👥
+ลดแลค **ฝั่งเครื่องเล่น (FPS)** ตอนคนเยอะ — เรนเดอร์เฉพาะผู้เล่นที่ใกล้สุด N คน ภายในระยะที่กำหนด (แนวเดียวกับ SaiMai Optimization แต่ทำ native บน NeoForge ไม่ใช้ mixin)
+
+- ปรับใน `config/astrion-client.toml` หมวด `[render]`: เปิด/ปิด, จำนวนผู้เล่นสูงสุด (`maxVisiblePlayers`), ระยะ (`playerRenderDistance`)
+- ดีฟอลต์ **ปิดไว้** — เปิดเมื่อเล่นเซิร์ฟคนเยอะ
+- โค้ด: `client/PlayerRenderLimiter` (ใช้ `RenderPlayerEvent.Pre` ตัดการเรนเดอร์ผู้เล่นที่ไกล/เกินจำนวน)
+- หมายเหตุ: ส่วน Figura/Emotes/Stickman ของ SaiMai เป็นของฝั่ง Fabric ใช้บน NeoForge ไม่ได้
+
 ### ระบบลดแลค (Anti-Lag / Clearlag) 🧹
 ลดแลคฝั่งเซิร์ฟเวอร์ (TPS) โดยเคลียร์ของหล่น/orbs ที่กองสะสม — เหมาะกับเซิร์ฟ roleplay
 
