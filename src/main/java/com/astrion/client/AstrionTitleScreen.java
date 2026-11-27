@@ -23,8 +23,8 @@ import net.neoforged.neoforge.client.gui.ModListScreen;
 public class AstrionTitleScreen extends Screen {
 	private static final ResourceLocation BACKGROUND =
 			ResourceLocation.fromNamespaceAndPath(Astrion.MOD_ID, "textures/gui/title_background.png");
-	private static final int BG_W = 512;
-	private static final int BG_H = 288;
+	private static final int BG_W = 1024;
+	private static final int BG_H = 576;
 
 	private static final ResourceLocation FONT_KANIT =
 			ResourceLocation.fromNamespaceAndPath(Astrion.MOD_ID, "kanit_semibold");
